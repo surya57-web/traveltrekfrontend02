@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activities | TravelTrek</title>
+    <style>
+      :root {
+        --bg: #f5f7fb;
+        --nav: #102033;
+        --card: #ffffff;
+        --text: #152238;
+        --muted: #667085;
+        --line: #e6eaf0;
+        --primary: #0ea5e9;
+        --primary-dark: #0369a1;
+        --green: #10b981;
+        --orange: #f59e0b;
+        --red: #ef4444;
+        --purple: #7c3aed;
+        --shadow: 0 18px 45px rgba(16, 32, 51, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        background:
+          radial-gradient(
+            circle at 12% 8%,
+            rgba(14, 165, 233, 0.18),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 85% 0%,
+            rgba(16, 185, 129, 0.16),
+            transparent 30%
+          ),
+          var(--bg);
+        color: var(--text);
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .navbar {
+        min-height: 66px;
+        background: rgba(16, 32, 51, 0.96);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 7%;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+        backdrop-filter: blur(12px);
+      }
+      .brand {
+        font-size: 23px;
+        font-weight: 950;
+        letter-spacing: 0.2px;
+      }
+      .brand span {
+        color: #7dd3fc;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .nav-links a,
+      .nav-links button {
+        color: #fff;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        padding: 9px 10px;
+        border-radius: 10px;
+        font-weight: 800;
+      }
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .logout {
+        background: var(--red) !important;
+        padding: 9px 13px !important;
+      }
+      .user-pill {
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 999px;
+        padding: 7px 11px;
+        font-size: 13px;
+        color: #e5f3ff;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 38px 22px 72px;
+      }
+      .hero {
+        background:
+          linear-gradient(
+            135deg,
+            rgba(14, 165, 233, 0.92),
+            rgba(16, 185, 129, 0.86)
+          ),
+          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80");
+        background-size: cover;
+        background-position: center;
+        color: #fff;
+        border-radius: 28px;
+        padding: 48px;
+        min-height: 360px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(3, 7, 18, 0.55),
+          rgba(3, 7, 18, 0.16)
+        );
+      }
+      .hero > * {
+        position: relative;
+      }
+      .hero h1 {
+        font-size: clamp(38px, 6vw, 72px);
+        line-height: 0.98;
+        margin: 0 0 18px;
+      }
+      .hero p {
+        font-size: 18px;
+        max-width: 720px;
+        color: #eaf8ff;
+      }
+      h1 {
+        font-size: clamp(32px, 5vw, 48px);
+        margin: 0 0 12px;
+      }
+      h2 {
+        font-size: 28px;
+        margin: 0 0 20px;
+      }
+      h3 {
+        margin: 0 0 10px;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+      }
+      .grid.two {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .grid.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+      .stat-card {
+        border-left: 5px solid var(--primary);
+        min-height: 120px;
+      }
+      .stat-card strong {
+        font-size: 32px;
+        display: block;
+        margin-top: 8px;
+      }
+      .form {
+        display: grid;
+        gap: 15px;
+      }
+      label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 13px;
+        font-weight: 900;
+        color: #344054;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #d0d5dd;
+        border-radius: 13px;
+        outline: none;
+        background: #fff;
+        font: inherit;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.13);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 13px;
+        padding: 13px 17px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        color: white;
+        cursor: pointer;
+        font-weight: 950;
+        box-shadow: 0 12px 24px rgba(14, 165, 233, 0.22);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.98);
+      }
+      .btn.secondary {
+        background: #eef6ff;
+        color: #0369a1;
+        border: 1px solid #bae6fd;
+        box-shadow: none;
+      }
+      .btn.green {
+        background: linear-gradient(135deg, #10b981, #059669);
+      }
+      .btn.orange {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+      }
+      .btn.red {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+      }
+      .btn.purple {
+        background: linear-gradient(135deg, #7c3aed, #5b21b6);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .notice {
+        margin-top: 14px;
+        padding: 13px 14px;
+        border-radius: 14px;
+        background: #eff6ff;
+        border: 1px solid #bae6fd;
+        color: #0369a1;
+        white-space: pre-wrap;
+      }
+      .notice.success {
+        background: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #047857;
+      }
+      .notice.error {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #dc2626;
+      }
+      .notice.warn {
+        background: #fffbeb;
+        border-color: #fde68a;
+        color: #92400e;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .badge {
+        display: inline-flex;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 950;
+        background: #e0f2fe;
+        color: #0369a1;
+      }
+      .badge.green {
+        background: #dcfce7;
+        color: #047857;
+      }
+      .badge.orange {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .badge.red {
+        background: #fee2e2;
+        color: #b91c1c;
+      }
+      .badge.purple {
+        background: #ede9fe;
+        color: #5b21b6;
+      }
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 820px;
+      }
+      th,
+      td {
+        padding: 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+      }
+      th {
+        background: #f8fafc;
+        color: #475467;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .package-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .package-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .package-image {
+        height: 160px;
+        background: linear-gradient(135deg, #bae6fd, #bbf7d0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 44px;
+      }
+      .package-body {
+        padding: 20px;
+      }
+      .price {
+        font-size: 28px;
+        font-weight: 950;
+        color: var(--primary-dark);
+      }
+      .empty {
+        background: #f8fafc;
+        border: 1px dashed #cbd5e1;
+        border-radius: 18px;
+        padding: 30px;
+        text-align: center;
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 20px 0;
+      }
+      .tab {
+        border: 1px solid #bae6fd;
+        background: #eff6ff;
+        color: #0369a1;
+        padding: 10px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 950;
+      }
+      .tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+      .searchbar {
+        display: grid;
+        grid-template-columns: 1fr 220px;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.56);
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px;
+      }
+      .modal-content {
+        width: min(720px, 100%);
+        max-height: 92vh;
+        overflow: auto;
+        background: white;
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 35px 90px rgba(0, 0, 0, 0.35);
+      }
+      .close-btn {
+        float: right;
+        border: 0;
+        background: #fef2f2;
+        color: #b91c1c;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 22px;
+        font-weight: 950;
+        cursor: pointer;
+      }
+      .auth-wrap {
+        min-height: calc(100vh - 70px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 20px;
+      }
+      .auth-card {
+        width: min(520px, 100%);
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 34px;
+        box-shadow: var(--shadow);
+      }
+      .auth-card h1 {
+        text-align: center;
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 28px;
+      }
+      @media (max-width: 920px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .grid.two,
+        .grid.three,
+        .grid.four,
+        .row,
+        .package-grid,
+        .searchbar {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="brand" href="index.html">Travel<span>Trek</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="packages.html">Packages</a>
+        <a href="itineraries.html" data-auth>Itineraries</a>
+        <a href="activities.html" data-agent>Activities</a>
+        <a href="bookings.html" data-auth>Bookings</a>
+        <a href="about.html">About</a>
+        <a href="login.html" data-guest>Login</a>
+        <span class="user-pill" data-auth data-user></span>
+        <span class="user-pill" data-auth data-role></span>
+        <button class="logout" data-auth onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <section class="container">
+      <div class="grid two">
+        <div class="card">
+          <h1>Append Planned Activity</h1>
+          <p>Travel agents can append activities to an itinerary.</p>
+          <form class="form" id="activityForm">
+            <div>
+              <label>Itinerary ID</label>
+              <input type="number" id="itineraryId" placeholder="1" required />
+            </div>
+            <div>
+              <label>Activity Name</label>
+              <input
+                id="activityName"
+                placeholder="Sunset beach walk"
+                required
+              />
+            </div>
+            <div class="row">
+              <div>
+                <label>Scheduled At</label>
+                <input type="datetime-local" id="scheduledAt" required />
+              </div>
+              <div>
+                <label>Estimated Cost</label>
+                <input
+                  type="number"
+                  id="estimatedCost"
+                  placeholder="2500"
+                  required
+                />
+              </div>
+            </div>
+            <button class="btn orange" id="activityBtn">Append Activity</button>
+          </form>
+          <div id="activityMsg" class="notice hidden"></div>
+        </div>
+
+        <div class="card">
+          <h2>Response</h2>
+          <pre id="activityResult">No activity added yet.</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      TravelTrek frontend | HTML CSS JS only | API base:
+      https://traveltrekbackend02.onrender.com/api/v1
+    </footer>
+    <script>
+      function getApiBase() {
+        if (
+          location.origin &&
+          location.origin.includes(
+            "localhost:https://traveltrekbackend02.onrender.com",
+          )
+        )
+          return "/api/v1";
+        return "https://traveltrekbackend02.onrender.com/api/v1";
+      }
+      const API_BASE = getApiBase();
+
+      function getUser() {
+        try {
+          return JSON.parse(localStorage.getItem("user") || "null");
+        } catch (e) {
+          return null;
+        }
+      }
+      function token() {
+        return (
+          localStorage.getItem("token") ||
+          (getUser() &&
+            (getUser().token || getUser().jwt || getUser().accessToken)) ||
+          ""
+        );
+      }
+      function role() {
+        return (
+          (getUser() && getUser().role) ||
+          localStorage.getItem("role") ||
+          "GUEST"
+        );
+      }
+      function email() {
+        return (
+          (getUser() && (getUser().email || getUser().username)) ||
+          localStorage.getItem("email") ||
+          "guest"
+        );
+      }
+      function setSession(data, loginEmail) {
+        const session =
+          typeof data === "object" && data
+            ? data
+            : { token: String(data || "") };
+        if (loginEmail && !session.email) session.email = loginEmail;
+        if (session.token || session.jwt || session.accessToken) {
+          localStorage.setItem(
+            "token",
+            session.token || session.jwt || session.accessToken,
+          );
+        }
+        if (session.role) localStorage.setItem("role", session.role);
+        if (session.email) localStorage.setItem("email", session.email);
+        localStorage.setItem("user", JSON.stringify(session));
+      }
+      function logout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        localStorage.removeItem("role");
+        localStorage.removeItem("email");
+        location.href = "login.html";
+      }
+      function refreshNav() {
+        const logged = !!token();
+        document
+          .querySelectorAll("[data-auth]")
+          .forEach((el) => el.classList.toggle("hidden", !logged));
+        document
+          .querySelectorAll("[data-guest]")
+          .forEach((el) => el.classList.toggle("hidden", logged));
+        document
+          .querySelectorAll("[data-agent]")
+          .forEach((el) =>
+            el.classList.toggle(
+              "hidden",
+              !(role() === "TRAVEL_AGENT" || role() === "AGENCY_MANAGER"),
+            ),
+          );
+        document
+          .querySelectorAll("[data-manager]")
+          .forEach((el) =>
+            el.classList.toggle("hidden", role() !== "AGENCY_MANAGER"),
+          );
+        document
+          .querySelectorAll("[data-user]")
+          .forEach((el) => (el.textContent = logged ? email() : ""));
+        document
+          .querySelectorAll("[data-role]")
+          .forEach((el) => (el.textContent = role()));
+      }
+      function requireLogin() {
+        if (!token()) {
+          location.href = "login.html";
+          return false;
+        }
+        return true;
+      }
+      function pretty(data) {
+        if (typeof data === "string") return data;
+        return JSON.stringify(data, null, 2);
+      }
+      function show(id, msg, type = "") {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = "notice " + type;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+      }
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+      async function api(method, path, body) {
+        const clean = path.startsWith("/") ? path : "/" + path;
+        const headers = { "Content-Type": "application/json" };
+        if (token()) headers.Authorization = "Bearer " + token();
+        const options = { method, headers };
+        if (body !== undefined && body !== null && method !== "GET") {
+          options.body = JSON.stringify(body);
+        }
+        const res = await fetch(API_BASE + clean, options);
+        let data;
+        const ct = res.headers.get("content-type") || "";
+        if (ct.includes("application/json")) data = await res.json();
+        else data = await res.text();
+
+        if (res.status === 401) {
+          localStorage.removeItem("token");
+          localStorage.removeItem("user");
+          location.href = "login.html";
+          throw new Error("Session expired. Please login again.");
+        }
+        if (!res.ok) {
+          const msg =
+            data && (data.message || data.error)
+              ? data.message || data.error
+              : pretty(data);
+          throw new Error(msg || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+      function formatMoney(value) {
+        const n = Number(value || 0);
+        return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+      }
+      function renderTable(id, rows, actionsFn) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (!Array.isArray(rows) || !rows.length) {
+          el.innerHTML = `<div class="empty"><h3>No records found</h3><p>No data available right now.</p></div>`;
+          return;
+        }
+        const keys = [
+          ...new Set(rows.flatMap((r) => Object.keys(r || {}))),
+        ].slice(0, 7);
+        el.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr>${keys.map((k) => `<th>${k}</th>`).join("")}${actionsFn ? "<th>Actions</th>" : ""}</tr></thead>
+    <tbody>${rows
+      .map(
+        (r) => `<tr>
+      ${keys.map((k) => `<td>${escapeHtml(formatCell(r[k]))}</td>`).join("")}
+      ${actionsFn ? `<td>${actionsFn(r)}</td>` : ""}
+    </tr>`,
+      )
+      .join("")}</tbody>
+  </table></div>`;
+      }
+      function formatCell(v) {
+        if (v === null || v === undefined) return "";
+        if (typeof v === "object") {
+          if (v.packageName) return v.packageName;
+          if (v.title) return v.title;
+          if (v.email) return v.email;
+          if (v.id) return v.id;
+          return JSON.stringify(v);
+        }
+        return String(v);
+      }
+      function statusBadge(status) {
+        const s = String(status || "PENDING").toUpperCase();
+        let cls = "orange";
+        if (["CONFIRMED", "ACTIVE", "PAID", "APPROVED"].includes(s))
+          cls = "green";
+        if (["CANCELLED", "FAILED", "REJECTED"].includes(s)) cls = "red";
+        if (["AI", "AI_GENERATED"].includes(s)) cls = "purple";
+        return `<span class="badge ${cls}">${escapeHtml(s)}</span>`;
+      }
+      document.addEventListener("DOMContentLoaded", refreshNav);
+
+      document.addEventListener("DOMContentLoaded", () => {
+        refreshNav();
+        requireLogin();
+      });
+      document
+        .getElementById("activityForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("activityBtn");
+          btn.disabled = true;
+          btn.textContent = "Appending...";
+          try {
+            const data = await api("POST", "/activities", {
+              itineraryId: Number(document.getElementById("itineraryId").value),
+              activityName: document
+                .getElementById("activityName")
+                .value.trim(),
+              scheduledAt: document.getElementById("scheduledAt").value,
+              estimatedCost: Number(
+                document.getElementById("estimatedCost").value,
+              ),
+            });
+            document.getElementById("activityResult").textContent =
+              pretty(data);
+            show("activityMsg", "Activity appended successfully", "success");
+          } catch (err) {
+            show("activityMsg", err.message, "error");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Append Activity";
+          }
+        });
+    </script>
+  </body>
+</html>
